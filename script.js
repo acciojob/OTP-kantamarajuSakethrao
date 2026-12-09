@@ -13,6 +13,8 @@ inputs.forEach((input, index) => {
   // Move backward on Backspace
   input.addEventListener("keydown", (e) => {
     if (e.key === "Backspace") {
+		e.preventDefault();
+		input.value="";
       if (input.value === "" && index > 0) {
         inputs[index - 1].focus();
         inputs[index - 1].value = "";
