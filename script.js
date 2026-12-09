@@ -3,23 +3,19 @@ const inputs = document.querySelectorAll(".code");
 inputs[0].focus();
 
 inputs.forEach((input, index) => {
-  // Move forward after typing a digit
   input.addEventListener("input", () => {
-    if (input.value.length === 1 && index < inputs.length - 1) {
+    if (input.value !== "" && index < inputs.length - 1) {
       inputs[index + 1].focus();
     }
   });
 
-  // Move backward on Backspace
   input.addEventListener("keydown", (e) => {
     if (e.key === "Backspace") {
-		e.preventDefault();
-		input.value="";
-      if (input.value === "" && index > 0) {
-        inputs[index - 1].focus();
+      if (index > 0) {
         inputs[index - 1].value = "";
+        inputs[index - 1].focus();
       } else {
-        input.value = "";
+        inputs[0].value = "";
       }
     }
   });
